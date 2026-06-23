@@ -177,7 +177,7 @@ const amitWani = {
 
 <table>
   <tr><th>Title</th><th>Date</th></tr>
-  <!-- BLOG-LIST:START --><!-- BLOG-LIST:END -->
+  <!-- BLOG-LIST:START --><tr><td>✍️ <a href="https://blog.amitwani.dev/building-an-mcp-server-with-spring-boot-and-java">Building an MCP Server with Spring Boot and Java</a></td><td>Mar 22, 2025</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/how-to-self-host-umami-a-step-by-step-guide-to-privacy-focused-web-analytics-with-docker-setup">How to Self-Host Umami: A Step-by-Step Guide to Privacy-Focused Web Analytics (With Docker Setup)</a></td><td>Mar 16, 2025</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/explore-your-github-journey-with-github-wrapped">Explore Your GitHub Journey with GitHub Wrapped</a></td><td>Dec 18, 2024</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/xpenser-ai-expense-manger-using-twilio-gemini-ai-with-whatsapp-integration">Xpenser - AI Expense Manger using Twilio & Gemini AI with WhatsApp Integration</a></td><td>Jul 27, 2024</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/recruitify-built-using-aws-amplify-dynamodb-lambda-bedrock">Recruitify - Built using AWS Amplify, DynamoDB, Lambda, Bedrock</a></td><td>Jun 29, 2024</td></tr><!-- BLOG-LIST:END -->
 
 </table>
 
