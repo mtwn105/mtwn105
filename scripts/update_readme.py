@@ -127,8 +127,14 @@ def _entries_to_posts(entries, label):
 
 
 def _safe_text(value):
-    """Escape text for use inside an HTML element (keeps quotes readable)."""
-    return html.escape(value, quote=False)
+    """
+    Escape text for use inside an HTML element (keeps quotes readable).
+
+    Unescape first so feeds that already return HTML entities (e.g. "&amp;")
+    and feeds that return decoded text ("&") both end up as a single "&amp;"
+    instead of a double-escaped "&amp;amp;".
+    """
+    return html.escape(html.unescape(value), quote=False)
 
 
 # ---------------------------------------------------------------------------
