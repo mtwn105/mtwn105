@@ -74,7 +74,7 @@ const amitWani = {
 
 - 🏅 **7x AWS Certified** (incl. Generative AI Developer – Professional)
 - 🌏 Facilitated **AWS Builders Bootcamp, Tokyo**
-- ⚡ Scaled a national UPI switch **10x (500 → 5,122 TPS)**
+- ⚡ Shipped high-scale payment & agentic AI platforms
 - 🏆 **Multiple Hackathons Winner & Runner Up**
 - 📚 **Technical Writer & Blogger** | 🌟 **Open Source Contributor**
 
