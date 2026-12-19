@@ -10,7 +10,7 @@
 
 <div align="center">
 
-### 🚀 **Full-Stack Engineer from India** | **7+ Years Experience** | **7x AWS Certified**
+### 🚀 **Full-Stack Engineer from India** | **10+ Years Experience** | **7x AWS Certified**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=todoist&logoColor=white)](https://linktr.ee/amitwani)
 [![Blog](https://img.shields.io/badge/Blog-FFC107?style=for-the-badge&logo=hashnode&logoColor=black)](https://blog.amitwani.dev)
@@ -30,7 +30,7 @@ const amitWani = {
   name: "Amit Wani",
   role: "Full-Stack Engineer @ AWS",
   location: "Mumbai, Maharashtra, India 🇮🇳",
-  experience: "7+ years",
+  experience: "10+ years",
   certifications: "7x AWS Certified (incl. Generative AI Developer – Professional)",
   currentFocus: "Agentic AI, GenAI & Cloud Architecture",
   fuelledBy: "Chai (Tea) ☕",
@@ -81,11 +81,14 @@ const amitWani = {
 ### 💡 **Featured Projects**
 
 - 📈 **[SGB Analyzer](https://sgbanalyzer.com)** — Sovereign Gold Bond analytics & alerts
-- 🔍 **DecipherIt** — AI research agent for interactive notebooks
-- ✈️ **TripCraft AI** — Multi-agent travel planner
-- 📊 **Zerodha MCP Server** — Natural-language trading assistant
-- 🛠️ **ContractBridge** — AI-powered API drift detection & repair
-- 💸 **Xpenser** — AI WhatsApp expense manager
+- 🔍 **[DecipherIt](https://github.com/mtwn105/decipher-research-agent)** — AI research agent for interactive notebooks
+- ✈️ **[TripCraft AI](https://github.com/mtwn105/TripCraft)** — Multi-agent travel planner
+- 📊 **[Zerodha MCP Server](https://github.com/mtwn105/zerodha-mcp)** — Natural-language trading assistant
+- 🛠️ **[ContractBridge](https://github.com/mtwn105/contractbridge)** — AI-powered API drift detection & repair
+- 💸 **[Xpenser](https://github.com/mtwn105/xpenser-whatsapp-bot)** — AI WhatsApp expense manager
+- 📝 **[Journal CLI](https://github.com/mtwn105/journal-cli)** — Daily journal from the terminal to Notion
+- 🤖 **[Memer Bot](https://github.com/mtwn105/memer-telegram-bot)** — All-in-one Telegram bot for searching & creating memes
+- 🇮🇳 **[Personal Inflation Calculator](https://github.com/mtwn105/personal-inflation-calculator)** — See how inflation really hits your household budget in India
 
 </td>
 </tr>
