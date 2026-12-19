@@ -167,24 +167,6 @@ const amitWani = {
 
 ---
 
-## 🏅 **AWS Certifications**
-
-<div align="center">
-
-| Certification | Level | Issued |
-| :--- | :--- | :--- |
-| **Generative AI Developer** | Professional | Jun 2026 |
-| **CloudOps Engineer** | Associate | Nov 2026 |
-| **Machine Learning Engineer** | Associate | — |
-| **Solutions Architect** | Associate | — |
-| **Developer** | Associate | — |
-| **AI Practitioner** | Foundational | — |
-| **Cloud Practitioner** | Foundational | — |
-
-</div>
-
----
-
 ## 📝 **Latest Blog Posts**
 
 <div align="center">
@@ -226,55 +208,22 @@ const amitWani = {
 
 ---
 
-## 🤝 **Let's Connect & Collaborate**
+## 🤝 **Let's Connect**
 
-<div align="center">
+<p align="center">
+  <a href="https://linkedin.com/in/mtwn105"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://twitter.com/mtwn105"><img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=x&logoColor=white" alt="Twitter" /></a>
+  <a href="https://medium.com/@mtwn105"><img src="https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white" alt="Medium" /></a>
+  <a href="https://dev.to/mtwn105"><img src="https://img.shields.io/badge/Dev.to-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white" alt="Dev.to" /></a>
+  <a href="https://blog.amitwani.dev"><img src="https://img.shields.io/badge/Blog-FF5722?style=for-the-badge&logo=hashnode&logoColor=white" alt="Blog" /></a>
+  <a href="https://www.youtube.com/@AmitWani"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
+  <a href="https://linktr.ee/amitwani"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=linktree&logoColor=white" alt="Portfolio" /></a>
+  <a href="mailto:mtwn105@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
 
-### 💬 **"Great things are built by great teams. Let's build something amazing together!"**
-
-<table>
-<tr>
-<td align="center">
-<a href="https://linktr.ee/amitwani">
-<img src="https://img.icons8.com/color/96/000000/domain.png" width="40"/>
-<br><strong>Portfolio</strong>
-</a>
-</td>
-<td align="center">
-<a href="https://blog.amitwani.dev">
-<img src="https://img.icons8.com/color/96/000000/news.png" width="40"/>
-<br><strong>Blog</strong>
-</a>
-</td>
-<td align="center">
-<a href="https://linkedin.com/in/mtwn105">
-<img src="https://img.icons8.com/color/96/000000/linkedin.png" width="40"/>
-<br><strong>LinkedIn</strong>
-</a>
-</td>
-<td align="center">
-<a href="https://twitter.com/mtwn105">
-<img src="https://img.icons8.com/color/96/000000/twitter.png" width="40"/>
-<br><strong>Twitter</strong>
-</a>
-</td>
-<td align="center">
-<a href="mailto:mtwn105+github@gmail.com">
-<img src="https://img.icons8.com/color/96/000000/gmail.png" width="40"/>
-<br><strong>Email</strong>
-</a>
-</td>
-</tr>
-</table>
-
-### 📫 **Reach out for:**
-
-- 🤝 **Collaboration opportunities**
-- 💡 **Tech discussions & knowledge sharing**
-- 🚀 **Open source contributions**
-- ☕ **Virtual coffee chats about AI & Cloud**
-
-</div>
+<p align="center">
+  <i>Open to collaboration on AI, cloud, and open-source projects — always happy to chat. ☕</i>
+</p>
 
 ---
 
