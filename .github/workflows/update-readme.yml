@@ -6,6 +6,13 @@ on:
     - cron: "30 18 * * *"
   workflow_dispatch: # Allow manual trigger
 
+permissions:
+  contents: write # required to push the updated README
+
+concurrency:
+  group: update-readme
+  cancel-in-progress: true
+
 jobs:
   update-readme:
     runs-on: ubuntu-latest
@@ -18,15 +25,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install feedparser requests python-dateutil
+          pip install -r requirements.txt
 
       - name: Update README
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          # Kept for backwards compatibility with the old secret name.
           CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
         run: python scripts/update_readme.py
 
@@ -34,5 +44,10 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git diff --quiet && git diff --staged --quiet || (git add README.md && git commit -m "Update README with latest content" && git push)
-
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No README changes to commit."
+          else
+            git commit -m "Update README with latest content"
+            git push
+          fi

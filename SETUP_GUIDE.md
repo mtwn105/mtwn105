@@ -137,10 +137,27 @@ BLOG_RSS_URL = "https://blog.amitwani.dev/rss.xml"
 - Verify RSS feeds are accessible by visiting them in your browser
 - Check if the HTML comment markers exist in README.md
 - Look at the workflow logs in the Actions tab for errors
+- **Check whether the workflow was auto-disabled** (see below)
+
+### Workflow disabled after 60 days of inactivity?
+
+GitHub automatically disables `schedule` workflows when a repository has had no
+activity for 60 days. If the README happens to stay unchanged for a while (no
+new posts), the daily workflow gets disabled.
+
+This repo now includes `.github/workflows/keepalive.yml`, which makes a small
+commit on the 1st of every month so the timer never runs out.
+
+If the workflow is already disabled:
+
+1. Go to **Actions** → **Update README with Latest Content**
+2. Click **Enable workflow**
+3. (Optional) Click **Run workflow** to refresh immediately
 
 ### YouTube not working?
 
-- The script automatically falls back to RSS feeds if API is not configured
+- The script automatically falls back to the channel RSS feed if the API is not configured
+- If the RSS feed returns nothing, the script resolves the channel ID from the `@handle` (default: `@AmitWani`)
 - If you set up the API, verify the secrets are correctly named: `YOUTUBE_API_KEY` and `YOUTUBE_CHANNEL_ID`
 - Check that your YouTube Data API v3 is enabled in Google Cloud Console
 
@@ -156,7 +173,8 @@ BLOG_RSS_URL = "https://blog.amitwani.dev/rss.xml"
 .
 ├── .github/
 │   └── workflows/
-│       └── update-readme.yml    # GitHub Action workflow
+│       ├── update-readme.yml    # GitHub Action workflow
+│       └── keepalive.yml        # Monthly heartbeat so GitHub doesn't disable the schedule
 ├── scripts/
 │   └── update_readme.py         # Python script to fetch and update content
 ├── requirements.txt             # Python dependencies

@@ -1,321 +1,371 @@
 #!/usr/bin/env python3
 """
-Script to update README.md with latest blog posts and videos
+Update README.md with the latest Medium, Dev.to, blog and YouTube content.
+
+Design notes:
+- A failed/empty feed NEVER wipes a section. Existing content is kept and a
+  warning is printed instead. This prevents the README from being blanked out
+  when a provider is temporarily down or blocks the request.
+- All content is sorted by publish date (newest first) and HTML-escaped.
+- README.md is only written when something actually changed.
 """
+
+import html
+import os
+import re
+import sys
+import time
+from datetime import timezone
 
 import feedparser
 import requests
-import os
-import re
-from datetime import datetime
 from dateutil import parser as date_parser
-import xml.etree.ElementTree as ET
 
+# ---------------------------------------------------------------------------
 # Configuration
+# ---------------------------------------------------------------------------
 MEDIUM_RSS_URL = "https://medium.com/feed/@mtwn105"
 DEVTO_RSS_URL = "https://dev.to/feed/mtwn105"
 BLOG_RSS_URL = "https://blog.amitwani.dev/rss.xml"
-YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "")
-YOUTUBE_CHANNEL_ID = os.getenv("CHANNEL_ID", "")
-MAX_POSTS = 5
 
-def fetch_medium_posts():
-    """Fetch latest Medium posts"""
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "").strip()
+# Accept both secret names so existing setups keep working.
+YOUTUBE_CHANNEL_ID = (
+    os.getenv("YOUTUBE_CHANNEL_ID", "").strip()
+    or os.getenv("CHANNEL_ID", "").strip()
+)
+YOUTUBE_HANDLE = os.getenv("YOUTUBE_HANDLE", "AmitWani").lstrip("@")
+
+# Resolved from https://www.youtube.com/@AmitWani
+# (the old hard-coded ID was UCl_1O6Y6LCkdYLm9EZEHdcg, which returns 404).
+DEFAULT_YOUTUBE_CHANNEL_ID = "UCPV2VEOaixGCyYIthfjtMOg"
+
+MAX_POSTS = int(os.getenv("MAX_POSTS", "5"))
+REQUEST_TIMEOUT = int(os.getenv("REQUEST_TIMEOUT", "25"))
+REQUEST_RETRIES = 3
+
+REQUEST_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    ),
+    "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+}
+
+MARKERS = {
+    "medium": ("<!-- MEDIUM-BLOG-LIST:START -->", "<!-- MEDIUM-BLOG-LIST:END -->"),
+    "devto": ("<!-- DEVTO-BLOG-LIST:START -->", "<!-- DEVTO-BLOG-LIST:END -->"),
+    "blog": ("<!-- BLOG-LIST:START -->", "<!-- BLOG-LIST:END -->"),
+    "youtube": ("<!-- YOUTUBE-BLOG-LIST:START -->", "<!-- YOUTUBE-BLOG-LIST:END -->"),
+}
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+def _parse_date(value):
+    """Parse a feed date into an aware datetime, or None when unavailable."""
+    if not value:
+        return None
     try:
-        feed = feedparser.parse(MEDIUM_RSS_URL)
-        posts = []
+        parsed = date_parser.parse(value)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
 
-        for entry in feed.entries[:MAX_POSTS]:
-            title = entry.title
-            link = entry.link
-            # Parse date
-            pub_date = date_parser.parse(entry.published)
-            date_str = pub_date.strftime("%b %d, %Y")
 
-            posts.append({
-                'title': title,
-                'link': link,
-                'date': date_str
-            })
+def _fetch_feed(url, label):
+    """Download and parse a feed with retries. Raises RuntimeError on failure."""
+    last_error = None
+    for attempt in range(1, REQUEST_RETRIES + 1):
+        try:
+            response = requests.get(url, headers=REQUEST_HEADERS, timeout=REQUEST_TIMEOUT)
+            response.raise_for_status()
+            feed = feedparser.parse(response.content)
+            if feed.bozo:
+                print(f"[{label}] Feed reported a parse warning: {feed.bozo_exception}")
+            if not feed.entries:
+                raise RuntimeError("feed contains no entries")
+            return feed
+        except (requests.RequestException, RuntimeError) as exc:
+            last_error = exc
+            print(f"[{label}] Attempt {attempt}/{REQUEST_RETRIES} failed: {exc}")
+            if attempt < REQUEST_RETRIES:
+                time.sleep(2 * attempt)
+    raise RuntimeError(f"could not fetch {label} feed: {last_error}")
 
-        return posts
-    except Exception as e:
-        print(f"Error fetching Medium posts: {e}")
-        return []
+
+def _entries_to_posts(entries, label):
+    """Convert feed entries to post dicts sorted newest first."""
+    posts = []
+    for entry in entries:
+        title = (entry.get("title") or "").strip()
+        link = (entry.get("link") or "").strip()
+        if not title or not link:
+            continue
+        published = _parse_date(
+            entry.get("published")
+            or entry.get("updated")
+            or entry.get("pubDate")
+            or entry.get("date")
+        )
+        posts.append(
+            {
+                "title": title,
+                "link": link,
+                "date": published.strftime("%b %d, %Y") if published else "",
+                "_sort": published.timestamp() if published else 0,
+            }
+        )
+
+    posts.sort(key=lambda post: post["_sort"], reverse=True)
+    if not posts:
+        raise RuntimeError(f"{label} feed had no usable entries")
+    return posts[:MAX_POSTS]
+
+
+def _safe_text(value):
+    """Escape text for use inside an HTML element (keeps quotes readable)."""
+    return html.escape(value, quote=False)
+
+
+# ---------------------------------------------------------------------------
+# Fetchers (return None on failure so the existing README section is kept)
+# ---------------------------------------------------------------------------
+def fetch_medium_posts():
+    try:
+        feed = _fetch_feed(MEDIUM_RSS_URL, "Medium")
+        return _entries_to_posts(feed.entries, "Medium")
+    except Exception as exc:  # noqa: BLE001 - never break the whole run
+        print(f"Error fetching Medium posts: {exc}")
+        return None
+
 
 def fetch_devto_posts():
-    """Fetch latest Dev.to posts"""
     try:
-        feed = feedparser.parse(DEVTO_RSS_URL)
-        posts = []
+        feed = _fetch_feed(DEVTO_RSS_URL, "Dev.to")
+        return _entries_to_posts(feed.entries, "Dev.to")
+    except Exception as exc:  # noqa: BLE001
+        print(f"Error fetching Dev.to posts: {exc}")
+        return None
 
-        for entry in feed.entries[:MAX_POSTS]:
-            title = entry.title
-            link = entry.link
-            # Parse date
-            pub_date = date_parser.parse(entry.published)
-            date_str = pub_date.strftime("%b %d, %Y")
-
-            posts.append({
-                'title': title,
-                'link': link,
-                'date': date_str
-            })
-
-        return posts
-    except Exception as e:
-        print(f"Error fetching Dev.to posts: {e}")
-        return []
 
 def fetch_blog_posts():
-    """Fetch latest blog posts from blog.amitwani.dev"""
     try:
-        rss_url = "https://blog.amitwani.dev/rss.xml"
-        print(f"Fetching blog RSS feed: {rss_url}")
+        feed = _fetch_feed(BLOG_RSS_URL, "Blog")
+        return _entries_to_posts(feed.entries, "Blog")
+    except Exception as exc:  # noqa: BLE001
+        print(f"Error fetching blog posts: {exc}")
+        return None
 
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        }
-        response = requests.get(rss_url, headers=headers, timeout=15)
-        response.raise_for_status()
-        feed_content = response.content
 
-        feed = feedparser.parse(feed_content)
-
-        if feed.entries and not feed.bozo:
-            print(f"Successfully parsed blog feed with feedparser. Found {len(feed.entries)} posts.")
-            posts = []
-            for entry in feed.entries[:MAX_POSTS]:
-                title = entry.title
-                link = entry.link
-                pub_date = date_parser.parse(entry.get('published', entry.get('pubDate', '')))
-                posts.append({
-                    'title': title,
-                    'link': link,
-                    'date': pub_date.strftime("%b %d, %Y")
-                })
-            return posts
-
-        print("Feedparser failed to parse entries. Attempting manual XML parsing...")
-        posts = []
-        root = ET.fromstring(feed_content)
-        for item in root.findall('.//item')[:MAX_POSTS]:
-            try:
-                title = item.find('title').text
-                link = item.find('link').text
-                pub_date_str = item.find('pubDate').text
-                pub_date = date_parser.parse(pub_date_str)
-                date_str = pub_date.strftime("%b %d, %Y")
-
-                posts.append({
-                    'title': title,
-                    'link': link,
-                    'date': date_str
-                })
-                print(f"Manually parsed and added post: {title}")
-            except Exception as e:
-                print(f"Error parsing an item manually: {e}")
-                continue
-
-        print(f"Successfully parsed {len(posts)} posts manually.")
-        return posts
-
-    except Exception as e:
-        print(f"An error occurred while fetching blog posts: {e}")
-        import traceback
-        traceback.print_exc()
-        return []
-
-def fetch_youtube_videos():
-    """Fetch latest YouTube videos"""
+def _resolve_youtube_channel_id():
+    """Resolve the channel ID from the public @handle page."""
     try:
-        if not YOUTUBE_API_KEY or not YOUTUBE_CHANNEL_ID:
-            print("YouTube API key or Channel ID not found. Using RSS feed instead.")
-            return fetch_youtube_videos_rss()
-
-        url = f"https://www.googleapis.com/youtube/v3/search?key={YOUTUBE_API_KEY}&channelId={YOUTUBE_CHANNEL_ID}&part=snippet,id&order=date&maxResults={MAX_POSTS}"
-
-        response = requests.get(url)
+        response = requests.get(
+            f"https://www.youtube.com/@{YOUTUBE_HANDLE}",
+            headers=REQUEST_HEADERS,
+            timeout=REQUEST_TIMEOUT,
+        )
         response.raise_for_status()
-        data = response.json()
+        match = re.search(r'"externalId":"(UC[\w-]+)"', response.text)
+        if not match:
+            match = re.search(r"channel_id=(UC[\w-]+)", response.text)
+        if match:
+            return match.group(1)
+    except requests.RequestException as exc:
+        print(f"Could not resolve YouTube channel for @{YOUTUBE_HANDLE}: {exc}")
+    return None
 
-        videos = []
-        for item in data.get('items', []):
-            if item['id'].get('kind') == 'youtube#video':
-                video_id = item['id']['videoId']
-                title = item['snippet']['title']
-                # Parse date
-                pub_date = date_parser.parse(item['snippet']['publishedAt'])
-                date_str = pub_date.strftime("%b %d, %Y")
-
-                videos.append({
-                    'id': video_id,
-                    'title': title,
-                    'date': date_str
-                })
-
-        return videos
-    except Exception as e:
-        print(f"Error fetching YouTube videos via API: {e}")
-        print("Falling back to RSS feed")
-        return fetch_youtube_videos_rss()
 
 def fetch_youtube_videos_rss():
-    """Fetch latest YouTube videos using RSS feed (fallback)"""
-    try:
-        # Use channel ID if available, otherwise try to fetch from username
-        channel_id = YOUTUBE_CHANNEL_ID if YOUTUBE_CHANNEL_ID else "UCl_1O6Y6LCkdYLm9EZEHdcg"
+    """Fetch latest YouTube videos from the public channel RSS feed."""
+    channel_id = YOUTUBE_CHANNEL_ID or DEFAULT_YOUTUBE_CHANNEL_ID
 
-        # Try RSS feed with channel ID
-        rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+    for attempt_channel in (channel_id, _resolve_youtube_channel_id()):
+        if not attempt_channel:
+            continue
+        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={attempt_channel}"
+        try:
+            feed = _fetch_feed(url, "YouTube RSS")
+            videos = []
+            for entry in feed.entries:
+                video_id = entry.get("yt_videoid")
+                if not video_id:
+                    match = re.search(r"[?&]v=([\w-]+)", entry.get("link", ""))
+                    video_id = match.group(1) if match else None
+                if not video_id:
+                    continue
+                published = _parse_date(entry.get("published") or entry.get("updated"))
+                videos.append(
+                    {
+                        "id": video_id,
+                        "title": (entry.get("title") or "").strip(),
+                        "date": published.strftime("%b %d, %Y") if published else "",
+                        "_sort": published.timestamp() if published else 0,
+                    }
+                )
+            videos.sort(key=lambda video: video["_sort"], reverse=True)
+            if videos:
+                return videos[:MAX_POSTS]
+        except Exception as exc:  # noqa: BLE001
+            print(f"YouTube RSS failed for channel {attempt_channel}: {exc}")
 
-        feed = feedparser.parse(rss_url)
+    return None
 
-        # If RSS feed is empty, try fetching by username
-        if not feed.entries:
-            print("Trying RSS feed with username...")
-            rss_url = "https://www.youtube.com/feeds/videos.xml?user=AmitWani"
-            feed = feedparser.parse(rss_url)
 
-        videos = []
+def fetch_youtube_videos():
+    """Fetch latest YouTube videos, preferring the Data API when configured."""
+    if YOUTUBE_API_KEY and YOUTUBE_CHANNEL_ID:
+        try:
+            response = requests.get(
+                "https://www.googleapis.com/youtube/v3/search",
+                params={
+                    "key": YOUTUBE_API_KEY,
+                    "channelId": YOUTUBE_CHANNEL_ID,
+                    "part": "snippet",
+                    "order": "date",
+                    "type": "video",
+                    "maxResults": MAX_POSTS,
+                },
+                headers=REQUEST_HEADERS,
+                timeout=REQUEST_TIMEOUT,
+            )
+            response.raise_for_status()
+            videos = []
+            for item in response.json().get("items", []):
+                video_id = item.get("id", {}).get("videoId")
+                if not video_id:
+                    continue
+                published = _parse_date(item.get("snippet", {}).get("publishedAt"))
+                videos.append(
+                    {
+                        "id": video_id,
+                        "title": item["snippet"]["title"],
+                        "date": published.strftime("%b %d, %Y") if published else "",
+                        "_sort": published.timestamp() if published else 0,
+                    }
+                )
+            if videos:
+                return videos
+            print("YouTube API returned no videos. Falling back to RSS.")
+        except Exception as exc:  # noqa: BLE001
+            print(f"Error fetching YouTube videos via API: {exc}")
+            print("Falling back to RSS feed")
 
-        for entry in feed.entries[:MAX_POSTS]:
-            # Extract video ID from link
-            video_id = entry.yt_videoid if hasattr(entry, 'yt_videoid') else entry.link.split('=')[-1]
-            title = entry.title
-            # Parse date
-            pub_date = date_parser.parse(entry.published)
-            date_str = pub_date.strftime("%b %d, %Y")
+    return fetch_youtube_videos_rss()
 
-            videos.append({
-                'id': video_id,
-                'title': title,
-                'date': date_str
-            })
 
-        return videos
-    except Exception as e:
-        print(f"Error fetching YouTube videos via RSS: {e}")
-        return []
-
+# ---------------------------------------------------------------------------
+# Rendering
+# ---------------------------------------------------------------------------
 def generate_medium_content(posts):
-    """Generate HTML content for Medium posts"""
-    if not posts:
-        return ""
-
-    rows = []
-    for post in posts:
-        row = f'<tr><td>📚 <a href="{post["link"]}">{post["title"]}</a></td><td>{post["date"]}</td></tr>'
-        rows.append(row)
-
+    rows = [
+        f'<tr><td>📚 <a href="{post["link"]}">{_safe_text(post["title"])}</a></td>'
+        f'<td>{post["date"]}</td></tr>'
+        for post in posts
+    ]
     return "".join(rows)
+
 
 def generate_devto_content(posts):
-    """Generate HTML content for Dev.to posts"""
-    if not posts:
-        return ""
-
-    rows = []
-    for post in posts:
-        row = f'<tr><td>🚀 <a href="{post["link"]}">{post["title"]}</a></td><td>{post["date"]}</td></tr>'
-        rows.append(row)
-
+    rows = [
+        f'<tr><td>🚀 <a href="{post["link"]}">{_safe_text(post["title"])}</a></td>'
+        f'<td>{post["date"]}</td></tr>'
+        for post in posts
+    ]
     return "".join(rows)
+
 
 def generate_blog_content(posts):
-    """Generate HTML content for blog posts"""
-    if not posts:
-        return ""
-
-    rows = []
-    for post in posts:
-        row = f'<tr><td>✍️ <a href="{post["link"]}">{post["title"]}</a></td><td>{post["date"]}</td></tr>'
-        rows.append(row)
-
+    rows = [
+        f'<tr><td>✍️ <a href="{post["link"]}">{_safe_text(post["title"])}</a></td>'
+        f'<td>{post["date"]}</td></tr>'
+        for post in posts
+    ]
     return "".join(rows)
+
 
 def generate_youtube_content(videos):
-    """Generate HTML content for YouTube videos"""
-    if not videos:
-        return ""
-
     rows = []
     for video in videos:
-        row = f'<tr><td><a href="https://www.youtube.com/watch?v={video["id"]}"><img width="140px" src="https://img.youtube.com/vi/{video["id"]}/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v={video["id"]}">{video["title"]}</a><br/>{video["date"]}</td></tr>'
-        rows.append(row)
-
+        url = f"https://www.youtube.com/watch?v={video['id']}"
+        rows.append(
+            f'<tr><td><a href="{url}">'
+            f'<img width="140px" src="https://img.youtube.com/vi/{video["id"]}/hqdefault.jpg">'
+            f"</a></td>"
+            f'<td><a href="{url}">{_safe_text(video["title"])}</a>'
+            f'<br/>{video["date"]}</td></tr>'
+        )
     return "".join(rows)
 
-def update_readme(medium_content, devto_content, blog_content, youtube_content):
-    """Update README.md with new content"""
-    try:
-        with open('README.md', 'r', encoding='utf-8') as f:
-            readme = f.read()
 
-        # Update Medium section
-        medium_pattern = r'<!-- MEDIUM-BLOG-LIST:START -->.*?<!-- MEDIUM-BLOG-LIST:END -->'
-        medium_replacement = f'<!-- MEDIUM-BLOG-LIST:START -->{medium_content}<!-- MEDIUM-BLOG-LIST:END -->'
-        readme = re.sub(medium_pattern, medium_replacement, readme, flags=re.DOTALL)
+def update_readme(sections, readme_path="README.md"):
+    """
+    Replace each marked section in the README.
 
-        # Update Dev.to section
-        devto_pattern = r'<!-- DEVTO-BLOG-LIST:START -->.*?<!-- DEVTO-BLOG-LIST:END -->'
-        devto_replacement = f'<!-- DEVTO-BLOG-LIST:START -->{devto_content}<!-- DEVTO-BLOG-LIST:END -->'
-        readme = re.sub(devto_pattern, devto_replacement, readme, flags=re.DOTALL)
+    `sections` maps a section name to its new HTML content, or None to leave
+    the existing content untouched (used when a fetch failed).
+    """
+    with open(readme_path, "r", encoding="utf-8") as handle:
+        readme = handle.read()
 
-        # Update or add Blog section
-        blog_pattern = r'<!-- BLOG-LIST:START -->.*?<!-- BLOG-LIST:END -->'
-        blog_replacement = f'<!-- BLOG-LIST:START -->{blog_content}<!-- BLOG-LIST:END -->'
-        if '<!-- BLOG-LIST:START -->' in readme:
-            readme = re.sub(blog_pattern, blog_replacement, readme, flags=re.DOTALL)
-        else:
-            # Add blog section after Dev.to section
-            devto_section_end = readme.find('<!-- DEVTO-BLOG-LIST:END -->')
-            if devto_section_end != -1:
-                # Find the end of the table
-                table_end = readme.find('</table>', devto_section_end)
-                if table_end != -1:
-                    blog_section = f'\n\n### 📝 **Personal Blog** - [blog.amitwani.dev](https://blog.amitwani.dev)\n\n<table>\n  <tr><th>Title</th><th>Date</th></tr>\n  {blog_replacement}\n\n</table>'
-                    readme = readme[:table_end + 8] + blog_section + readme[table_end + 8:]
+    updated = readme
+    for name, content in sections.items():
+        if content is None:
+            print(f"[{name}] Fetch failed - keeping existing README content.")
+            continue
 
-        # Update YouTube section
-        youtube_pattern = r'<!-- YOUTUBE-BLOG-LIST:START -->.*?<!-- YOUTUBE-BLOG-LIST:END -->'
-        youtube_replacement = f'<!-- YOUTUBE-BLOG-LIST:START -->{youtube_content}<!-- YOUTUBE-BLOG-LIST:END -->'
-        readme = re.sub(youtube_pattern, youtube_replacement, readme, flags=re.DOTALL)
+        start, end = MARKERS[name]
+        pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
+        if not pattern.search(updated):
+            print(f"[{name}] WARNING: markers {start} ... {end} not found in README.")
+            continue
 
-        with open('README.md', 'w', encoding='utf-8') as f:
-            f.write(readme)
+        replacement = f"{start}{content}{end}"
+        # Use a callable so titles containing backslashes are never treated as
+        # regex replacement escapes.
+        updated = pattern.sub(lambda _match: replacement, updated)
 
-        print("README.md updated successfully!")
+    if updated == readme:
+        print("No changes needed - README is already up to date.")
+        return False
 
-    except Exception as e:
-        print(f"Error updating README: {e}")
+    with open(readme_path, "w", encoding="utf-8") as handle:
+        handle.write(updated)
+    print("README.md updated successfully!")
+    return True
+
 
 def main():
-    """Main function"""
     print("Fetching latest content...")
 
-    # Fetch content
     medium_posts = fetch_medium_posts()
-    print(f"Fetched {len(medium_posts)} Medium posts")
-
+    print(f"Fetched {len(medium_posts or [])} Medium posts")
     devto_posts = fetch_devto_posts()
-    print(f"Fetched {len(devto_posts)} Dev.to posts")
-
+    print(f"Fetched {len(devto_posts or [])} Dev.to posts")
     blog_posts = fetch_blog_posts()
-    print(f"Fetched {len(blog_posts)} blog posts")
-
+    print(f"Fetched {len(blog_posts or [])} blog posts")
     youtube_videos = fetch_youtube_videos()
-    print(f"Fetched {len(youtube_videos)} YouTube videos")
+    print(f"Fetched {len(youtube_videos or [])} YouTube videos")
 
-    # Generate content
-    medium_content = generate_medium_content(medium_posts)
-    devto_content = generate_devto_content(devto_posts)
-    blog_content = generate_blog_content(blog_posts)
-    youtube_content = generate_youtube_content(youtube_videos)
+    results = [medium_posts, devto_posts, blog_posts, youtube_videos]
+    if all(result is None for result in results):
+        print("All sources failed - leaving README untouched.")
+        return 1
 
-    # Update README
-    update_readme(medium_content, devto_content, blog_content, youtube_content)
+    update_readme(
+        {
+            "medium": generate_medium_content(medium_posts) if medium_posts else None,
+            "devto": generate_devto_content(devto_posts) if devto_posts else None,
+            "blog": generate_blog_content(blog_posts) if blog_posts else None,
+            "youtube": generate_youtube_content(youtube_videos) if youtube_videos else None,
+        }
+    )
+    return 0
+
 
 if __name__ == "__main__":
-    main()
-
+    sys.exit(main())

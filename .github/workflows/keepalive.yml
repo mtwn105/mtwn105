@@ -1,0 +1,35 @@
+name: Keep Scheduled Workflows Active
+
+# GitHub automatically disables scheduled workflows after 60 days without any
+# repository activity. This monthly no-op commit keeps the daily README update
+# workflow from being disabled (it was disabled on 2026-08-23 for that reason).
+
+on:
+  schedule:
+    - cron: "0 0 1 * *" # 1st of every month at 00:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Record heartbeat
+        run: |
+          mkdir -p .github
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/keepalive.txt
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .github/keepalive.txt
+          if git diff --cached --quiet; then
+            echo "Heartbeat unchanged."
+          else
+            git commit -m "chore: keep scheduled workflows active"
+            git push
+          fi

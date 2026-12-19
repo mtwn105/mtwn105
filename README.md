@@ -2,7 +2,7 @@
 
 # Hi there, I'm Amit Wani! 👋
 
-### Software Engineer @ AWS | Full Stack Developer | AI & Cloud Enthusiast | Open Source Contributor
+### Full-Stack Engineer @ AWS | 7x AWS Certified | Agentic AI & GenAI | Open Source Contributor
 
 </div>
 
@@ -10,7 +10,7 @@
 
 <div align="center">
 
-### 🚀 **Passionate Software Engineer from India** | **6+ Years Experience** | **AWS Professional**
+### 🚀 **Full-Stack Engineer from India** | **7+ Years Experience** | **7x AWS Certified**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=todoist&logoColor=white)](https://linktr.ee/amitwani)
 [![Blog](https://img.shields.io/badge/Blog-FFC107?style=for-the-badge&logo=hashnode&logoColor=black)](https://blog.amitwani.dev)
@@ -28,17 +28,18 @@
 ```javascript
 const amitWani = {
   name: "Amit Wani",
-  role: "Software Engineer @ AWS",
+  role: "Full-Stack Engineer @ AWS",
   location: "Mumbai, Maharashtra, India 🇮🇳",
-  experience: "6+ years",
-  currentFocus: "Agentic AI & Cloud Architecture",
+  experience: "7+ years",
+  certifications: "7x AWS Certified (incl. Generative AI Developer – Professional)",
+  currentFocus: "Agentic AI, GenAI & Cloud Architecture",
   fuelledBy: "Chai (Tea) ☕",
 
   dailyLife: {
-    code: ["Java", "JavaScript", "TypeScript", "Python"],
-    frameworks: ["Spring Boot", "Node.js", "Angular"],
-    cloud: ["AWS"],
-    currentlyLearning: "Agentic AI & Advanced Machine Learning",
+    code: ["Java", "Python", "TypeScript", "JavaScript"],
+    frameworks: ["Spring Boot", "Node.js", "React", "Angular", "Next.js", "FastAPI"],
+    cloud: ["AWS", "Bedrock", "AgentCore", "EKS", "Lambda", "Step Functions"],
+    currentlyLearning: "Agentic AI, MCP & Advanced Machine Learning",
     funFact: "I debug with tea and deploy with confidence! 🚀",
   },
 
@@ -56,33 +57,49 @@ const amitWani = {
 
 ### 🌱 **Currently Learning**
 
-- 🤖 **Agentic AI** & Machine Learning
-- ☁️ **Advanced AWS Services**
+- 🤖 **Agentic AI**, MCP & Advanced Machine Learning
+- ☁️ **Amazon Bedrock** & **AgentCore**
 
-### 🎯 **2025 Goals**
+### 🎯 **2026 Goals**
 
 - ✅ Contribute to more Open Source projects
-- 🏗️ Build AI-powered applications
-- 📝 Write technical blogs regularly
+- 🏗️ Build production-ready AI-powered applications
+- 📝 Write technical blogs & make videos regularly
+- ☁️ Go deeper on GenAI, Bedrock & AgentCore
 
 </td>
 <td valign="top" width="50%">
 
 ### 🏆 **Achievements**
 
+- 🏅 **7x AWS Certified** (incl. Generative AI Developer – Professional)
+- 🌏 Facilitated **AWS Builders Bootcamp, Tokyo**
+- ⚡ Scaled a national UPI switch **10x (500 → 5,122 TPS)**
 - 🏆 **Multiple Hackathons Winner & Runner Up**
-- 📚 **Technical Writer & Blogger**
-- 🌟 **Open Source Contributor**
+- 📚 **Technical Writer & Blogger** | 🌟 **Open Source Contributor**
 
-### 💡 **Current Projects**
+### 💡 **Featured Projects**
 
-- 🔨 Building AI-powered tools
-- 📖 Writing technical documentation
-- 🌐 Contributing to open source
-- 🎨 Creating developer resources
+- 📈 **[SGB Analyzer](https://sgbanalyzer.com)** — Sovereign Gold Bond analytics & alerts
+- 🔍 **DecipherIt** — AI research agent for interactive notebooks
+- ✈️ **TripCraft AI** — Multi-agent travel planner
+- 📊 **Zerodha MCP Server** — Natural-language trading assistant
+- 🛠️ **ContractBridge** — AI-powered API drift detection & repair
+- 💸 **Xpenser** — AI WhatsApp expense manager
 
 </td>
 </tr>
+</table>
+
+---
+
+## 💼 **Experience**
+
+<table>
+  <tr><th>Company</th><th>Role</th><th>Period</th></tr>
+  <tr><td>☁️ <strong>Amazon Web Services (AWS)</strong></td><td>Full-Stack Engineer · AWS Professional Services</td><td>May 2025 – Present</td></tr>
+  <tr><td>📱 <strong>Jio</strong></td><td>Backend Team Lead → Software Development Engineer</td><td>Sep 2021 – May 2025</td></tr>
+  <tr><td>💼 <strong>Cognizant</strong></td><td>Full Stack Developer</td><td>Jun 2019 – Aug 2021</td></tr>
 </table>
 
 ---
@@ -150,6 +167,24 @@ const amitWani = {
 
 ---
 
+## 🏅 **AWS Certifications**
+
+<div align="center">
+
+| Certification | Level | Issued |
+| :--- | :--- | :--- |
+| **Generative AI Developer** | Professional | Jun 2026 |
+| **CloudOps Engineer** | Associate | Nov 2026 |
+| **Machine Learning Engineer** | Associate | — |
+| **Solutions Architect** | Associate | — |
+| **Developer** | Associate | — |
+| **AI Practitioner** | Foundational | — |
+| **Cloud Practitioner** | Foundational | — |
+
+</div>
+
+---
+
 ## 📝 **Latest Blog Posts**
 
 <div align="center">
@@ -162,14 +197,14 @@ const amitWani = {
 
 <table>
   <tr><th>Title</th><th>Date</th></tr>
-  <!-- MEDIUM-BLOG-LIST:START --><tr><td>📚 <a href="https://medium.com/@mtwn105/centralized-ingress-on-aws-routing-multi-account-multi-tenant-apis-through-a-single-alb-with-a-2bed7ffaf582?source=rss-b2982a15155e------2">Centralized Ingress on AWS: Routing Multi-Account, Multi-Tenant APIs Through a Single ALB With a…</a></td><td>May 17, 2026</td></tr><tr><td>📚 <a href="https://medium.com/@mtwn105/end-to-end-distributed-tracing-with-opentelemetry-jaeger-and-spring-boot-93fe46779b25?source=rss-b2982a15155e------2">End-to-End Distributed Tracing with OpenTelemetry, Jaeger, and Spring Boot</a></td><td>May 03, 2026</td></tr><tr><td>📚 <a href="https://medium.com/@mtwn105/how-i-set-up-beszel-a-lightweight-server-monitoring-dashboard-on-my-hetzner-vps-with-caddy-faa9cf3a3b29?source=rss-b2982a15155e------2">How I Set Up Beszel — A Lightweight Server Monitoring Dashboard on My Hetzner VPS (With Caddy +…</a></td><td>Apr 26, 2026</td></tr><tr><td>📚 <a href="https://medium.com/@mtwn105/how-i-built-a-vaccine-notifier-because-my-friends-were-going-crazy-d01f797bf11c?source=rss-b2982a15155e------2">How I Built a Vaccine Notifier (Because My Friends Were Going Crazy)</a></td><td>Jan 04, 2026</td></tr><tr><td>📚 <a href="https://medium.com/@mtwn105/built-an-ai-agent-for-zerodha-using-kite-mcp-d62ef89771dd?source=rss-b2982a15155e------2">Built an AI Agent for Zerodha Using Kite & MCP</a></td><td>Apr 16, 2025</td></tr><!-- MEDIUM-BLOG-LIST:END -->
+  <!-- MEDIUM-BLOG-LIST:START --><tr><td>📚 <a href="https://medium.com/@mtwn105/build-and-test-an-aws-order-workflow-locally-with-aws-emulator-ccbcc448163f?source=rss-b2982a15155e------2">Build and Test an AWS Order Workflow Locally with AWS Emulator</a></td><td>Nov 15, 2026</td></tr><tr><td>📚 <a href="https://medium.com/@mtwn105/can-your-self-hosted-mongodb-handle-the-load-11c10dfb7a8a?source=rss-b2982a15155e------2">Can Your Self-Hosted MongoDB Handle the Load?</a></td><td>Oct 25, 2026</td></tr><tr><td>📚 <a href="https://medium.com/@mtwn105/spring-retry-vs-resilience4j-vs-springs-built-in-retry-which-should-you-use-c0782f2e957b?source=rss-b2982a15155e------2">Spring Retry vs Resilience4j vs Spring’s Built-in Retry: Which Should You Use?</a></td><td>Oct 22, 2026</td></tr><tr><td>📚 <a href="https://medium.com/@mtwn105/how-to-implement-rate-limiting-in-spring-boot-using-redis-setnx-f26f8ecd93a9?source=rss-b2982a15155e------2">How to Implement Rate Limiting in Spring Boot Using Redis SETNX</a></td><td>Oct 20, 2026</td></tr><tr><td>📚 <a href="https://medium.com/@mtwn105/is-your-self-hosted-rabbitmq-ready-to-scale-lets-benchmark-it-b289e4966bab?source=rss-b2982a15155e------2">Is Your Self-Hosted RabbitMQ Ready to Scale? Let’s Benchmark It!</a></td><td>Oct 19, 2026</td></tr><!-- MEDIUM-BLOG-LIST:END -->
 </table>
 
 ### 📰 **Dev.to Articles** - [dev.to/mtwn105](https://dev.to/mtwn105)
 
 <table>
   <tr><th>Title</th><th>Date</th></tr>
-  <!-- DEVTO-BLOG-LIST:START --><tr><td>🚀 <a href="https://dev.to/mtwn105/decipherit-building-a-notebooklm-inspired-ai-research-assistant-powered-by-bright-data-ckf">DecipherIt: Building a NotebookLM-Inspired AI Research Assistant powered by Bright Data</a></td><td>May 25, 2025</td></tr><tr><td>🚀 <a href="https://dev.to/mtwn105/vibe-coded-ai-stock-analyst-with-amazon-q-in-1-hour-20hf">Vibe Coded AI Stock Analyst with Amazon Q in 1 Hour!</a></td><td>May 12, 2025</td></tr><tr><td>🚀 <a href="https://dev.to/mtwn105/audiointel-transform-audio-into-actionable-intelligence-nd8">AudioIntel - Transform Audio into Actionable Intelligence</a></td><td>Nov 25, 2024</td></tr><tr><td>🚀 <a href="https://dev.to/mtwn105/mailtales-make-emails-fun-again-5d9l">MailTales - Make Emails Fun Again!</a></td><td>Sep 02, 2024</td></tr><tr><td>🚀 <a href="https://dev.to/mtwn105/redis-performance-testing-1e57">Redis Performance Testing</a></td><td>Dec 23, 2023</td></tr><!-- DEVTO-BLOG-LIST:END -->
+  <!-- DEVTO-BLOG-LIST:START --><tr><td>🚀 <a href="https://dev.to/mtwn105/contractbridge-let-local-gemma-repair-api-drift-without-trusting-it-blindly-4fk9">ContractBridge: Let Local Gemma Repair API Drift Without Trusting It Blindly</a></td><td>Oct 25, 2026</td></tr><tr><td>🚀 <a href="https://dev.to/mtwn105/decipherit-building-a-notebooklm-inspired-ai-research-assistant-powered-by-bright-data-ckf">DecipherIt: Building a NotebookLM-Inspired AI Research Assistant powered by Bright Data</a></td><td>May 25, 2025</td></tr><tr><td>🚀 <a href="https://dev.to/mtwn105/vibe-coded-ai-stock-analyst-with-amazon-q-in-1-hour-20hf">Vibe Coded AI Stock Analyst with Amazon Q in 1 Hour!</a></td><td>May 12, 2025</td></tr><tr><td>🚀 <a href="https://dev.to/mtwn105/audiointel-transform-audio-into-actionable-intelligence-nd8">AudioIntel - Transform Audio into Actionable Intelligence</a></td><td>Nov 25, 2024</td></tr><tr><td>🚀 <a href="https://dev.to/mtwn105/mailtales-make-emails-fun-again-5d9l">MailTales - Make Emails Fun Again!</a></td><td>Sep 02, 2024</td></tr><!-- DEVTO-BLOG-LIST:END -->
 
 </table>
 
@@ -177,7 +212,7 @@ const amitWani = {
 
 <table>
   <tr><th>Title</th><th>Date</th></tr>
-  <!-- BLOG-LIST:START --><tr><td>✍️ <a href="https://blog.amitwani.dev/building-an-mcp-server-with-spring-boot-and-java">Building an MCP Server with Spring Boot and Java</a></td><td>Mar 22, 2025</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/how-to-self-host-umami-a-step-by-step-guide-to-privacy-focused-web-analytics-with-docker-setup">How to Self-Host Umami: A Step-by-Step Guide to Privacy-Focused Web Analytics (With Docker Setup)</a></td><td>Mar 16, 2025</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/explore-your-github-journey-with-github-wrapped">Explore Your GitHub Journey with GitHub Wrapped</a></td><td>Dec 18, 2024</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/xpenser-ai-expense-manger-using-twilio-gemini-ai-with-whatsapp-integration">Xpenser - AI Expense Manger using Twilio & Gemini AI with WhatsApp Integration</a></td><td>Jul 27, 2024</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/recruitify-built-using-aws-amplify-dynamodb-lambda-bedrock">Recruitify - Built using AWS Amplify, DynamoDB, Lambda, Bedrock</a></td><td>Jun 29, 2024</td></tr><!-- BLOG-LIST:END -->
+  <!-- BLOG-LIST:START --><tr><td>✍️ <a href="https://blog.amitwani.dev/building-an-mcp-server-with-spring-boot-and-java">Building an MCP Server with Spring Boot and Java</a></td><td>Mar 22, 2025</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/how-to-self-host-umami-a-step-by-step-guide-to-privacy-focused-web-analytics-with-docker-setup">How to Self-Host Umami: A Step-by-Step Guide to Privacy-Focused Web Analytics (With Docker Setup)</a></td><td>Mar 16, 2025</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/explore-your-github-journey-with-github-wrapped">Explore Your GitHub Journey with GitHub Wrapped</a></td><td>Dec 18, 2024</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/xpenser-ai-expense-manger-using-twilio-gemini-ai-with-whatsapp-integration">Xpenser - AI Expense Manger using Twilio &amp; Gemini AI with WhatsApp Integration</a></td><td>Jul 27, 2024</td></tr><tr><td>✍️ <a href="https://blog.amitwani.dev/recruitify-built-using-aws-amplify-dynamodb-lambda-bedrock">Recruitify - Built using AWS Amplify, DynamoDB, Lambda, Bedrock</a></td><td>Jun 29, 2024</td></tr><!-- BLOG-LIST:END -->
 
 </table>
 
@@ -185,7 +220,7 @@ const amitWani = {
 
 <table>
   <tr><th>Video</th><th>Title & Date</th></tr>
-  <!-- YOUTUBE-BLOG-LIST:START --><tr><td><a href="https://www.youtube.com/watch?v=eTll7EdQyY8"><img width="140px" src="https://img.youtube.com/vi/eTll7EdQyY8/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=eTll7EdQyY8">TripCraft AI - Your Journey, Perfectly Crafted with Intelligence</a><br/>Jun 01, 2025</td></tr><tr><td><a href="https://www.youtube.com/watch?v=CcfhiE4h9WY"><img width="140px" src="https://img.youtube.com/vi/CcfhiE4h9WY/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=CcfhiE4h9WY">🎓 I Built the Research Assistant Every Student Wishes They Had 🤖 - Powered by Bright Data &amp; CrewAI ⚡</a><br/>May 25, 2025</td></tr><tr><td><a href="https://www.youtube.com/watch?v=FP5kS3BJrLE"><img width="140px" src="https://img.youtube.com/vi/FP5kS3BJrLE/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=FP5kS3BJrLE">Vibe Coded AI Stock Analyst with Amazon Q in 1 Hour!</a><br/>May 12, 2025</td></tr><tr><td><a href="https://www.youtube.com/watch?v=NFYPyTkV-vo"><img width="140px" src="https://img.youtube.com/vi/NFYPyTkV-vo/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=NFYPyTkV-vo">Meet My Zerodha AI Agent | Built with Kite API + MCP Server 🤖📈</a><br/>Apr 16, 2025</td></tr><tr><td><a href="https://www.youtube.com/watch?v=zVAdTtqjmQo"><img width="140px" src="https://img.youtube.com/vi/zVAdTtqjmQo/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=zVAdTtqjmQo">GitHub Wrapped 2024 – Your Year in Code! — Your GitHub journey with a personalized year in code</a><br/>Dec 21, 2024</td></tr><!-- YOUTUBE-BLOG-LIST:END -->
+  <!-- YOUTUBE-BLOG-LIST:START --><tr><td><a href="https://www.youtube.com/watch?v=nVuJo8_GQ3Q"><img width="140px" src="https://img.youtube.com/vi/nVuJo8_GQ3Q/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=nVuJo8_GQ3Q">ContractBridge Demo - Fixing API Drift with Local Gemma</a><br/>Oct 25, 2026</td></tr><tr><td><a href="https://www.youtube.com/watch?v=eTll7EdQyY8"><img width="140px" src="https://img.youtube.com/vi/eTll7EdQyY8/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=eTll7EdQyY8">TripCraft AI - Your Journey, Perfectly Crafted with Intelligence</a><br/>Jun 01, 2025</td></tr><tr><td><a href="https://www.youtube.com/watch?v=CcfhiE4h9WY"><img width="140px" src="https://img.youtube.com/vi/CcfhiE4h9WY/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=CcfhiE4h9WY">🎓 I Built the Research Assistant Every Student Wishes They Had 🤖 - Powered by Bright Data &amp; CrewAI ⚡</a><br/>May 25, 2025</td></tr><tr><td><a href="https://www.youtube.com/watch?v=FP5kS3BJrLE"><img width="140px" src="https://img.youtube.com/vi/FP5kS3BJrLE/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=FP5kS3BJrLE">Vibe Coded AI Stock Analyst with Amazon Q in 1 Hour!</a><br/>May 12, 2025</td></tr><tr><td><a href="https://www.youtube.com/watch?v=NFYPyTkV-vo"><img width="140px" src="https://img.youtube.com/vi/NFYPyTkV-vo/hqdefault.jpg"></a></td><td><a href="https://www.youtube.com/watch?v=NFYPyTkV-vo">Meet My Zerodha AI Agent | Built with Kite API + MCP Server 🤖📈</a><br/>Apr 16, 2025</td></tr><!-- YOUTUBE-BLOG-LIST:END -->
 
 </table>
 
